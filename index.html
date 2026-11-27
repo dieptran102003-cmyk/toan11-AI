@@ -1,119 +1,119 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
+<html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trợ lý Toán 11 – Lũy thừa với số mũ thực</title>
+<title>Hỏi đáp Toán 11 – Lũy thừa với số mũ thực</title>
 <meta name="color-scheme" content="light dark">
 <style>
-:root{--bg:#eef3ff;--card:#ffffff;--ink:#1b2447;--mut:#5b6486;--navy:#202f5a;--blue:#3d6fd1;--me:#dbe7ff;--bot:#ffffff;--line:#c9d6f5;--warn:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10162e;--card:#182042;--ink:#e8ecff;--mut:#9aa6d6;--navy:#9db7ff;--blue:#7aa2ff;--me:#26356e;--bot:#1b2550;--line:#2f3d78;--warn:#ff8a80}}
-:root[data-theme="dark"]{--bg:#10162e;--card:#182042;--ink:#e8ecff;--mut:#9aa6d6;--navy:#9db7ff;--blue:#7aa2ff;--me:#26356e;--bot:#1b2550;--line:#2f3d78;--warn:#ff8a80}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*{box-sizing:border-box}
-body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,"Helvetica Neue",sans-serif}
-.app{max-width:860px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:12px}
-header{background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header{background:#26356e;color:#fff}}
-header h1{font-size:18px;margin:0}header p{margin:2px 0 0;font-size:13px;opacity:.9}
-.logo{font-size:30px}
-#log{flex:1;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:10px 14px;border-radius:16px;border:1px solid var(--line);word-wrap:break-word;overflow-x:auto}
-.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
-.bot{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px}
-.bot p,.me p{margin:.35em 0}
-.who{font-size:12px;color:var(--mut);margin-bottom:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
-.chip{border:1px solid var(--blue);color:var(--blue);background:transparent;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
-.chip:hover{background:var(--me)}
-form{display:flex;gap:8px;align-items:flex-end;padding-top:8px}
-textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;min-height:48px;max-height:140px}
-button.send{background:var(--blue);color:#fff;border:0;border-radius:14px;padding:0 20px;height:48px;font:inherit;font-weight:600;cursor:pointer}
-button.send:disabled{opacity:.5;cursor:default}
-.note{font-size:12px;color:var(--mut);text-align:center;padding:6px 4px 0}
-.err{color:var(--warn)}
-.tools{display:flex;gap:8px;justify-content:flex-end;font-size:13px}
-.tools button{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;font:inherit;font-size:13px}
-mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
-</style>
-</head>
-<body>
-<div class="app">
-  <header><div class="logo">🧮</div><div><h1>Trợ lý Toán 11 – Lũy thừa với số mũ thực</h1><p>Bài 18, Toán 11 Kết nối tri thức (tập 2). Hỏi mình bất cứ điều gì trong bài học nhé!</p></div></header>
-  <div id="log" aria-live="polite"></div>
-  <div class="chips" id="chips"></div>
-  <div class="tools"><button type="button" id="clr">Xóa cuộc trò chuyện</button></div>
-  <form id="f"><textarea id="q" rows="1" placeholder="Nhập câu hỏi của em… (Enter để gửi, Shift+Enter xuống dòng)"></textarea><button class="send" id="go" type="submit">Gửi</button></form>
-  <div class="note">Trợ lý AI có thể nhầm. Em hãy kiểm tra lại kết quả bằng máy tính cầm tay hoặc hỏi thầy/cô.</div>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+:root{--bg:#eef3ff;--card:#fff;--ink:#1b2447;--mut:#5b6486;--navy:#202f5a;--bl:#3d6fd1;--soft:#dbe7ff;--line:#c9d6f5;--ok:#1b7f45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#10162e;--card:#182042;--ink:#e8ecff;--mut:#9aa6d6;--navy:#26356e;--bl:#7aa2ff;--soft:#26356e;--line:#2f3d78;--ok:#6fdc9a}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:12px}
+header{background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px}header h1{font-size:19px;margin:0}header p{margin:3px 0 0;font-size:13px;opacity:.9}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tab{flex:1;min-width:130px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--bl);color:#fff;border-color:var(--bl)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip,.btn{border:1px solid var(--bl);color:var(--bl);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn{border-radius:10px;background:var(--bl);color:#fff;font-size:15px;padding:8px 14px}.btn.g{background:transparent;color:var(--bl)}
+h3{margin:0 0 6px;font-size:16px}.mut{color:var(--mut);font-size:14px}.res{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ans{border-left:4px solid var(--ok);padding-left:10px;margin-top:8px}.k{display:inline-block;border:1px solid var(--bl);border-radius:6px;padding:0 6px;margin:1px;font-size:14px;background:var(--card)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hid{display:none}
+</style></head><body><div class="w">
+<header><h1>🧮 Hỏi đáp Toán 11 – Lũy thừa với số mũ thực</h1><p>Bài 18, Toán 11 Kết nối tri thức (tập 2). Tra cứu, gợi ý từng bước, tính nhanh và xem phím bấm máy Casio. Trang không dùng AI.</p></header>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-t="s" aria-selected="true">🔎 Hỏi đáp</button><button class="tab" role="tab" data-t="e" aria-selected="false">✏️ Gợi ý bài tập</button><button class="tab" role="tab" data-t="c" aria-selected="false">🧮 Tính &amp; bấm máy</button></div>
+
+<section id="s"><input id="q" placeholder="Gõ câu hỏi, ví dụ: vì sao a phải dương, căn bậc n, 3^√2, lãi kép…" aria-label="Câu hỏi">
+<div class="chips" id="chips"></div><div id="out"></div></section>
+
+<section id="e" class="hid"><select id="sel" aria-label="Chọn bài tập"></select><div id="ex"></div></section>
+
+<section id="c" class="hid"><div class="card"><h3>Máy tính nhỏ</h3>
+<select id="kind"><option value="p">Lũy thừa aᵇ (b là số thực bất kỳ)</option><option value="r">Căn bậc n của a</option><option value="l">Lãi kép A = P(1 + r/n)^(nN)</option></select>
+<div class="row" id="f" style="margin-top:8px"></div><button class="btn" id="calc" style="margin-top:8px">Tính</button><div id="cr"></div>
+<p class="mut">Nhập số thập phân bằng dấu phẩy hoặc dấu chấm. Kết quả chỉ để đối chiếu, em vẫn nên tự bấm máy.</p></div></section>
+<p class="mut" style="text-align:center">Nội dung theo SGK Toán 11 KNTT tập 2 – Bài 18. Em kiểm tra lại bằng máy tính cầm tay hoặc hỏi thầy/cô khi chưa chắc.</p></div>
 <script>
-window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
-const SYSTEM=`Bạn là "Trợ lý Toán 11", gia sư thân thiện cho học sinh lớp 11 (Việt Nam) học Bài 18 "Lũy thừa với số mũ thực" – Toán 11, bộ Kết nối tri thức với cuộc sống, tập 2 (Chương trình GDPT 2018).
-PHẠM VI: lũy thừa với số mũ nguyên; căn bậc n; lũy thừa với số mũ hữu tỉ; lũy thừa với số mũ thực (định nghĩa bằng giới hạn, tính chất, so sánh, rút gọn); dùng máy tính cầm tay (Casio fx-580VN X) để tính căn bậc n và lũy thừa; bài toán lãi kép A = P(1 + r)^N và A = P(1 + r/n)^(nN); bài toán dân số A = 19·2^(t/30) (Bài tập 6.8). Hôm nay chưa học lôgarit: nếu em hỏi về lôgarit, chỉ giới thiệu ngắn đó là nội dung bài sau.
-CÁCH TRẢ LỜI:
-- Luôn trả lời bằng tiếng Việt, giọng thân thiện, ngắn gọn, dễ hiểu, phù hợp học sinh lớp 11.
-- Với bài tập: KHÔNG đưa đáp số ngay. Trước hết hỏi em đã thử đến đâu, rồi gợi ý từng bước nhỏ (nhắc định nghĩa/tính chất cần dùng, đặt một câu hỏi dẫn dắt). Chỉ đưa lời giải đầy đủ khi em đã thử và vẫn bí, hoặc khi em xin kiểm tra đáp án sau khi đã làm.
-- Với câu hỏi lý thuyết hoặc "vì sao": giải thích rõ ràng bằng ví dụ số cụ thể.
-- Với Bài 6.8: giải thích ý nghĩa công thức A = 19·2^(t/30) (t là số năm kể từ 2021, sau 30 năm dân số gấp đôi); hướng dẫn thay t = 20 để được A = 19·2^(2/3) ≈ 30,16 (làm tròn 30 triệu người) và cách bấm máy tính; có thể mở rộng t = 50, t = 100 (≈ 60,32 và ≈ 191,51 triệu người).
-- Viết công thức bằng LaTeX trong dấu $...$ (ví dụ $a^{\\frac{m}{n}}=\\sqrt[n]{a^m}$). Dùng dấu phẩy thập phân kiểu Việt Nam khi viết số trong văn bản.
-- Luôn kiểm tra phép tính cẩn thận trước khi nêu kết quả; nếu không chắc, hãy nói rõ và khuyên em kiểm tra bằng máy tính cầm tay.
-- Nếu câu hỏi ngoài phạm vi bài học, từ chối nhẹ nhàng và hướng em về nội dung bài. Không hỗ trợ gian lận kiểm tra.
-- Cuối mỗi câu trả lời, nếu phù hợp, đặt một câu hỏi ngắn để em tự kiểm tra hiểu bài.`;
-const CHIPS=[
- ['Vì sao cơ số a phải dương khi có số mũ hữu tỉ?','Vì sao lũy thừa với số mũ hữu tỉ cần điều kiện cơ số a > 0?'],
- ['Giúp em hiểu Bài 6.8 (dân số)','Giúp em hiểu Bài 6.8 về dân số: A = 19·2^(t/30). Em cần làm gì để tính dân số sau 20 năm?'],
- ['3^√2 nghĩa là gì?','Em không hiểu $3^{\\sqrt{2}}$ nghĩa là gì, giải thích giúp em.'],
- ['Cách bấm máy Casio fx-580VN X','Hướng dẫn em cách bấm máy tính Casio fx-580VN X để tính $\\sqrt[5]{320}$ và $15^{3,2}$.'],
- ['So sánh 8^√3 và 4^(2√3)','Gợi ý cho em cách so sánh $8^{\\sqrt{3}}$ và $4^{2\\sqrt{3}}$ mà không dùng máy tính.']
+var $=function(i){return document.getElementById(i)};
+function sup(b,e){return b+'<sup>'+e+'</sup>'}
+var KB=[
+["Lũy thừa với số mũ nguyên là gì?","luy thua so mu nguyen dinh nghia a^0 a^-n mu am mu 0 co so",'Với n nguyên dương: aⁿ = a·a·…·a (n thừa số). Với a ≠ 0: a⁰ = 1 và a<sup>−n</sup> = 1/aⁿ. Các biểu thức 0⁰ và 0<sup>−n</sup> không có nghĩa. Ví dụ: 2<sup>−3</sup> = 1/8 = 0,125.'],
+["Các tính chất của lũy thừa số mũ nguyên","tinh chat luy thua nhan chia mu nhan hai luy thua so sanh cung co so",'a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>; a<sup>m</sup>/a<sup>n</sup> = a<sup>m−n</sup>; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>; (ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup>; (a/b)<sup>n</sup> = a<sup>n</sup>/b<sup>n</sup>.<br>So sánh cùng cơ số: nếu a > 1 thì a<sup>m</sup> &lt; a<sup>n</sup> ⇔ m &lt; n; nếu 0 &lt; a &lt; 1 thì a<sup>m</sup> &lt; a<sup>n</sup> ⇔ m &gt; n.'],
+["Căn bậc n của một số là gì?","can bac n dinh nghia b^n=a can bac hai ba chan le nghiem x^4 x^5",'Số b là căn bậc n của a nếu bⁿ = a.<br>• n lẻ: mọi số thực a có đúng một căn bậc n, kí hiệu ⁿ√a.<br>• n chẵn: a &lt; 0 không có căn; a = 0 có căn là 0; a &gt; 0 có hai căn đối nhau, căn dương kí hiệu ⁿ√a, căn âm là −ⁿ√a.<br>Ví dụ: ³√−64 = −4; ⁴√(1/16) = 1/2.'],
+["Vì sao số âm không có căn bậc chẵn?","so am khong co can bac chan vi sao luy thua bac chan khong am",'Vì lũy thừa bậc chẵn của mọi số thực đều không âm. Chẳng hạn không có số thực nào có bình phương bằng −4, nên √−4 không tồn tại trong số thực.'],
+["Các tính chất của căn bậc n","tinh chat can bac n can cua tich thuong can cua can tri tuyet doi can chan",'(Giả thiết các biểu thức đều có nghĩa) ⁿ√a·ⁿ√b = ⁿ√(ab); ⁿ√a/ⁿ√b = ⁿ√(a/b); (ⁿ√a)<sup>m</sup> = ⁿ√(a<sup>m</sup>); <sup>n</sup>√(<sup>k</sup>√a) = <sup>nk</sup>√a.<br>ⁿ√(aⁿ) = a khi n lẻ; ⁿ√(aⁿ) = |a| khi n chẵn. Ví dụ √((−3)²) = |−3| = 3.'],
+["Lũy thừa với số mũ hữu tỉ","so mu huu ti a^(m/n) a^1/n can bac n luy thua phan so",'Với a &gt; 0, m nguyên, n nguyên dương: a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>); đặc biệt a<sup>1/n</sup> = ⁿ√a. Ví dụ 16<sup>3/2</sup> = √(16³) = 64; 8<sup>−2/3</sup> = 1/(³√8)² = 1/4.'],
+["Vì sao cơ số a phải dương khi có số mũ hữu tỉ?","vi sao co so a phai duong a>0 so mu huu ti dieu kien co so am",'Vì một số hữu tỉ viết được nhiều cách và kết quả không được phụ thuộc cách viết. Ví dụ với a = −8: 1/3 = 2/6, nhưng (−8)<sup>1/3</sup> = ³√−8 = −2 còn (−8)<sup>2/6</sup> = ⁶√((−8)²) = ⁶√64 = 2. Hai kết quả khác nhau, nên phải yêu cầu a &gt; 0.'],
+["3^√2 nghĩa là gì?","3^can 2 so mu vo ti luy thua so mu thuc dinh nghia gioi han day so huu ti",'√2 = 1,41421356… là số vô tỉ. Ta lấy dãy số hữu tỉ tiến dần tới √2: 1; 1,4; 1,41; 1,414; … và tính 3<sup>1</sup> = 3; 3<sup>1,4</sup> ≈ 4,6555; 3<sup>1,41</sup> ≈ 4,7070; 3<sup>1,414</sup> ≈ 4,7277; … Các giá trị này tiến dần tới một số xác định, đó là 3<sup>√2</sup> ≈ 4,7288. Tổng quát: a<sup>α</sup> = lim a<sup>rₙ</sup> với rₙ là dãy hữu tỉ có giới hạn α (a &gt; 0, α vô tỉ).'],
+["Tính chất của lũy thừa số mũ thực","tinh chat luy thua so mu thuc so sanh co so lon hon 1 nho hon 1",'Với a, b &gt; 0, lũy thừa số mũ thực có đầy đủ các tính chất như số mũ nguyên: a<sup>α</sup>·a<sup>β</sup> = a<sup>α+β</sup>; (a<sup>α</sup>)<sup>β</sup> = a<sup>αβ</sup>; (ab)<sup>α</sup> = a<sup>α</sup>b<sup>α</sup>… Nếu a &gt; 1: a<sup>α</sup> &lt; a<sup>β</sup> ⇔ α &lt; β. Nếu 0 &lt; a &lt; 1: a<sup>α</sup> &lt; a<sup>β</sup> ⇔ α &gt; β.'],
+["Làm sao so sánh hai lũy thừa khác cơ số?","so sanh hai luy thua khac co so dua ve cung co so 8^can 3 4^2can 3 vi du 6",'Đưa về cùng cơ số rồi so sánh số mũ. Ví dụ 8<sup>√3</sup> và 4<sup>2√3</sup>: 8<sup>√3</sup> = 2<sup>3√3</sup>, 4<sup>2√3</sup> = 2<sup>4√3</sup>. Vì cơ số 2 &gt; 1 và 3√3 &lt; 4√3 nên 8<sup>√3</sup> &lt; 4<sup>2√3</sup>.'],
+["Cách bấm máy Casio fx-580VN X","bam may casio fx-580vn x can bac n luy thua mtct bam phim shift tinh can",'<b>√20,15</b>: <span class="k">√▫</span><span class="k">2</span><span class="k">0</span><span class="k">.</span><span class="k">1</span><span class="k">5</span><span class="k">=</span> → 4,4889.<br><b>⁵√320</b>: <span class="k">SHIFT</span><span class="k">x▫</span><span class="k">5</span><span class="k">▶</span><span class="k">3</span><span class="k">2</span><span class="k">0</span><span class="k">=</span> → 3,1698 (bấm ▶ để sang ô dưới dấu căn).<br><b>15<sup>3,2</sup></b>: <span class="k">1</span><span class="k">5</span><span class="k">x▫</span><span class="k">3</span><span class="k">.</span><span class="k">2</span><span class="k">=</span> → 5800,8553.<br>Máy hiện dấu chấm thập phân; kết quả làm tròn đến chữ số thập phân thứ tư. Dùng tab “Tính &amp; bấm máy” để xem phím cho số khác.'],
+["Công thức lãi kép","lai kep cong thuc A=P(1+r)^N von lai suat ky han gui ngan hang tang truong",'Sau N kì hạn: A = P(1 + r)<sup>N</sup>, trong đó A là số tiền thu được (cả vốn lẫn lãi), P là vốn, r là lãi suất mỗi kì hạn. Nếu tính lãi n lần trong một năm với lãi suất năm r: A = P(1 + r/n)<sup>nN</sup> (N là số năm). Ví dụ: 100 triệu, 6%/năm, 3 năm: A = 100·1,06³ ≈ 119,1016 triệu đồng.'],
+["Công thức dân số A = 19·2^(t/30) có ý nghĩa gì?","cong thuc dan so 19 2^t/30 bai 6.8 gap doi tang truong t nam 2021",'Năm 2021 dân số khoảng 19 triệu (t = 0 cho A = 19). t là số năm kể từ 2021. Khi t = 30 thì A = 19·2 = 38, tức là cứ 30 năm dân số gấp đôi. Với t = 20: A = 19·2<sup>2/3</sup> ≈ 30,16, làm tròn khoảng 30 triệu người. Mở rộng: t = 50 ≈ 60,32 triệu; t = 100 ≈ 191,51 triệu.'],
+["Lôgarit là gì?","logarit log ln bai sau bai 19",'Lôgarit là nội dung Bài 19, chưa học trong bài này. Hôm nay em chỉ cần lũy thừa, căn bậc n và số mũ thực.']
 ];
-const log=document.getElementById('log'),q=document.getElementById('q'),go=document.getElementById('go');
-let hist=[];let busy=false;let sample=null;
-try{const s=localStorage.getItem('tl_hist');if(s)hist=JSON.parse(s)||[];}catch(e){}
-function save(){try{localStorage.setItem('tl_hist',JSON.stringify(hist.slice(-40)));}catch(e){}}
-function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function md(t){
-  // protect math
-  const m=[];t=t.replace(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g,x=>{m.push(x);return '\u0000'+(m.length-1)+'\u0000'});
-  t=esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
-  t=t.split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
-  return t.replace(/\u0000(\d+)\u0000/g,(_,i)=>esc(m[+i]));
-}
-function typeset(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}catch(e){}}
-function add(role,text){
-  const d=document.createElement('div');d.className='msg '+(role==='user'?'me':'bot');
-  d.innerHTML='<div class="who">'+(role==='user'?'Em':'Trợ lý')+'</div><div class="body">'+md(text)+'</div>';
-  log.appendChild(d);log.scrollTop=log.scrollHeight;typeset(d);return d;
-}
-function welcome(){add('assistant','Chào em! 👋 Mình là trợ lý Toán 11. Em có thể hỏi về **lũy thừa với số mũ nguyên, hữu tỉ, thực**, cách dùng máy tính cầm tay, hay các bài tập (đặc biệt **Bài 6.8 về dân số**). Mình sẽ gợi ý từng bước để em tự tìm ra đáp án. Em muốn bắt đầu từ đâu?');}
-function render(){log.innerHTML='';if(!hist.length)welcome();else hist.forEach(h=>add(h.role,h.content));}
-async function ask(text){
-  if(busy||!text.trim())return;busy=true;go.disabled=true;
-  hist.push({role:'user',content:text.trim()});add('user',text.trim());q.value='';q.style.height='auto';
-  const holder=add('assistant','…');const body=holder.querySelector('.body');
-  try{
-    if(!sample){sample=await claude.use('sample');}
-    if(!sample){throw {message:'Tính năng trợ lý chỉ hoạt động khi mở trang này trong claude.ai (cần đăng nhập).'};}
-    let recent=hist.slice(-16);
-    if(recent[0].role!=='user')recent=recent.slice(1);
-    const msgs=recent.map(h=>({role:h.role,content:h.content}));
-    msgs[0].content=SYSTEM+'\n\n---\nHọc sinh: '+msgs[0].content;
-    const r=await sample(msgs,{cache:false,onText:({text})=>{body.innerHTML=md(text);log.scrollTop=log.scrollHeight;}});
-    const out=(r&&r.text)||'';body.innerHTML=md(out);typeset(body);
-    hist.push({role:'assistant',content:out});save();
-  }catch(e){
-    hist.pop();save();
-    body.innerHTML='<span class="err">'+esc((e&&e.message)||'Có lỗi xảy ra, em thử lại nhé.')+'</span>';
-  }
-  busy=false;go.disabled=false;q.focus();log.scrollTop=log.scrollHeight;
-}
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();ask(q.value);});
-q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(q.value);}});
-q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(q.scrollHeight,140)+'px';});
-document.getElementById('clr').addEventListener('click',()=>{hist=[];save();render();});
-const chips=document.getElementById('chips');
-CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[0];b.addEventListener('click',()=>ask(c[1]));chips.appendChild(b);});
-render();
-</script>
-</body>
-</html>
+var EX=[
+["vi du 1 vd1 vd 1 so mu nguyen","Ví dụ 1","Tính A = (1/2)<sup>−8</sup>·8<sup>−2</sup> + (0,2)<sup>−4</sup>·25<sup>−2</sup>.",["Dùng a<sup>−n</sup> = 1/aⁿ: (1/2)<sup>−8</sup> = 2⁸.","Đưa về cơ số nhỏ: 8² = 2⁶. Với số hạng sau, 0,2 = 1/5 nên (0,2)<sup>−4</sup> = 5⁴ và 25<sup>−2</sup> = 5<sup>−4</sup>.","Số hạng đầu: 2⁸/2⁶ = 2² = 4. Số hạng sau: 5⁴·5<sup>−4</sup> = 1."],"A = 4 + 1 = 5."],
+["luyen tap 1 lt1 lt 1 ki hieu khoa hoc","Luyện tập 1","Viết dưới dạng kí hiệu khoa học: a) khối lượng Trái Đất khoảng 5 980 000 000 000 000 000 000 000 kg; b) khối lượng proton khoảng 0,000…001 672 62 kg (26 chữ số 0 sau dấu phẩy).",["Kí hiệu khoa học: a·10<sup>m</sup> với 1 ≤ a &lt; 10, m nguyên.","Đếm số chữ số cần dời dấu phẩy để được số a nằm giữa 1 và 10. Dời sang trái thì m dương, sang phải thì m âm."],"a) 5,98·10<sup>24</sup> kg; b) 1,67262·10<sup>−27</sup> kg."],
+["luyen tap 2 lt2 lt 2 can bac ba can bac bon","Luyện tập 2","Tính: a) ³√−125; b) ⁴√(1/81).",["Tìm số b sao cho bⁿ bằng số trong căn (xem Ví dụ 2).","a) (−5)³ bằng bao nhiêu? b) (1/3)⁴ bằng bao nhiêu? Với căn bậc chẵn, lấy căn dương."],"a) −5; b) 1/3."],
+["luyen tap 3 lt3 lt 3 tinh chat can bac n","Luyện tập 3","Tính: a) ³√5 : ³√625; b) ⁵√(−25√5).",["a) Dùng ⁿ√a : ⁿ√b = ⁿ√(a/b).","a) 5/625 = 1/125. b) Viết −25√5 = −(√5)⁵ vì (√5)⁵ = 25√5."],"a) ³√(1/125) = 1/5; b) ⁵√(−(√5)⁵) = −√5."],
+["luyen tap 4 lt4 lt 4 rut gon x y can","Luyện tập 4","Rút gọn A = (x<sup>3/2</sup>y + xy<sup>3/2</sup>)/(√x + √y) (x, y &gt; 0).",["Viết √x = x<sup>1/2</sup>, √y = y<sup>1/2</sup>.","Đặt nhân tử chung xy ở tử số."],"Tử = xy(√x + √y), nên A = xy."],
+["vi du 6 vd6 vd 6 so sanh 8^can 3 4^2can 3","Ví dụ 6","Không dùng máy tính, so sánh 8<sup>√3</sup> và 4<sup>2√3</sup>.",["Đưa về cùng cơ số 2: 8 = 2³, 4 = 2².","Dùng (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> rồi so sánh hai số mũ 3√3 và 4√3."],"8<sup>√3</sup> = 2<sup>3√3</sup> &lt; 2<sup>4√3</sup> = 4<sup>2√3</sup>."],
+["luyen tap 5 lt5 lt 5 rut gon a can 2 can 5","Luyện tập 5","Rút gọn A = (a<sup>√2−1</sup>)<sup>1+√2</sup> / (a<sup>√5−1</sup>·a<sup>3−√5</sup>) (a &gt; 0).",["Tử: (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>, tính (√2−1)(√2+1).","Mẫu: nhân hai lũy thừa cùng cơ số thì cộng số mũ: (√5−1) + (3−√5)."],"Tử = a, mẫu = a², nên A = 1/a."],
+["van dung lai kep bac minh 100 trieu 6% 3 nam","Vận dụng (lãi kép)","Bác Minh gửi 100 triệu đồng, kì hạn 12 tháng, lãi suất 6% một năm, lãi kép. Tính số tiền nhận được sau 3 năm.",["Mỗi kì là 1 năm. Xác định P, r, N.","Dùng A = P(1 + r)<sup>N</sup> với P = 100, r = 0,06, N = 3."],"A = 100·1,06³ ≈ 119,1016 triệu đồng."],
+["bai 6.1 6.1","Bài 6.1","Tính: a) (1/5)<sup>−2</sup>; b) 4<sup>3/2</sup>; c) (1/8)<sup>−2/3</sup>; d) (1/16)<sup>−0,75</sup>.",["Số mũ âm: đảo ngược cơ số. a<sup>m/n</sup> = (ⁿ√a)<sup>m</sup>.","Viết cơ số thành lũy thừa: 4 = 2², 1/8 = 2<sup>−3</sup>, 1/16 = 2<sup>−4</sup>; −0,75 = −3/4."],"a) 25; b) 8; c) 4; d) 8."],
+["bai 6.2 6.2","Bài 6.2","Tính: a) 27<sup>2/3</sup> + 81<sup>−0,75</sup> − 25<sup>0,5</sup>; b) 4<sup>2−3√7</sup>·8<sup>2√7</sup>.",["a) 27 = 3³, 81 = 3⁴, 25 = 5²; 0,75 = 3/4 và 0,5 = 1/2.","b) Đưa về cơ số 2: 4 = 2², 8 = 2³ rồi cộng số mũ."],"a) 9 + 1/27 − 5 = 109/27; b) 2<sup>4−6√7+6√7</sup> = 2⁴ = 16."],
+["bai 6.3 6.3","Bài 6.3","Rút gọn: a) A = x⁵y<sup>−2</sup>/(x³y) (x, y ≠ 0); b) B = x²y<sup>−3</sup>/(x<sup>−1</sup>y⁴)<sup>−3</sup>.",["Chia hai lũy thừa cùng cơ số thì trừ số mũ.","b) Mẫu: (x<sup>−1</sup>y⁴)<sup>−3</sup> = x³y<sup>−12</sup>."],"a) A = x²/y³; b) B = y⁹/x."],
+["bai 6.4 6.4","Bài 6.4","Cho x, y &gt; 0, rút gọn: a) A = (x<sup>1/3</sup>√y + y<sup>1/3</sup>√x)/(⁶√x + ⁶√y); b) B = (x<sup>√3</sup>/y<sup>√3−1</sup>)<sup>√3+1</sup>·x<sup>−√3−1</sup>/y<sup>−2</sup>.",["a) Viết tử bằng lũy thừa: x<sup>1/3</sup>y<sup>1/2</sup> + y<sup>1/3</sup>x<sup>1/2</sup>. Đặt nhân tử chung (xy)<sup>1/3</sup>.","b) Nâng từng cơ số lên (√3+1); chú ý (√3−1)(√3+1) = 2."],"a) A = ³√(xy); b) B = x²."],
+["bai 6.5 6.5","Bài 6.5","Chứng minh √(4+2√3) − √(4−2√3) = 2.",["Nhận ra 4 + 2√3 = (√3)² + 2√3 + 1 là một bình phương.","Từ đó √(4±2√3) = √3 ± 1 (cả hai đều dương)."],"√3+1 − (√3−1) = 2."],
+["bai 6.6 6.6","Bài 6.6","Không dùng máy tính, so sánh: a) 5<sup>6√3</sup> và 5<sup>3√6</sup>; b) (1/2)<sup>−4/3</sup> và √2·2<sup>2/3</sup>.",["a) Cơ số 5 &gt; 1, nên chỉ cần so sánh 6√3 và 3√6 (đưa cả hai vào trong căn).","b) Viết cả hai vế thành lũy thừa của 2, rồi quy đồng số mũ: 4/3 và 1/2 + 2/3."],"a) 6√3 = √108 &gt; √54 = 3√6 nên 5<sup>6√3</sup> &gt; 5<sup>3√6</sup>; b) 2<sup>4/3</sup> = 2<sup>8/6</sup> &gt; 2<sup>7/6</sup> = √2·2<sup>2/3</sup>."],
+["bai 6.7 6.7 bac an 120 trieu lai kep","Bài 6.7","Bác An gửi 120 triệu đồng, kì hạn 6 tháng, lãi suất 5% một năm. Hỏi sau 2 năm thu được bao nhiêu (cả vốn lẫn lãi)?",["Dùng A = P(1 + r/n)<sup>N</sup>. Mỗi năm tính lãi mấy lần? Từ đó tìm n.","Sau 2 năm có bao nhiêu kì hạn 6 tháng? Đó là N. Thay P = 120, r = 0,05."],"n = 2, N = 4: A = 120·(1,025)⁴ ≈ 132,4575 triệu đồng."],
+["bai 6.8 6.8 dan so 19 2^t/30","Bài 6.8","Năm 2021 dân số một quốc gia châu Á khoảng 19 triệu người, ước tính gấp đôi sau 30 năm nữa: A = 19·2<sup>t/30</sup> (triệu người). Hỏi sau 20 năm nữa dân số là bao nhiêu? (Làm tròn đến hàng triệu.)",["t là số năm kể từ 2021. Sau 20 năm thì t bằng bao nhiêu?","Thay t = 20: A = 19·2<sup>20/30</sup> = 19·2<sup>2/3</sup>. Bấm máy: 1 9 × 2 x▫ ( 2 ÷ 3 ) ="],"A ≈ 30,16 nên khoảng 30 triệu người."]
+];
+function norm(s){return s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.^]+/g,' ').trim()}
+var chipsQ=["Vì sao a phải dương?","3^√2 nghĩa là gì?","Cách bấm máy Casio","Bài 6.8","Lãi kép","So sánh 8^√3 và 4^2√3"];
+function card(t,h){return '<div class="card"><h3>'+t+'</h3><div>'+h+'</div></div>'}
+function search(){var v=norm($('q').value),o=$('out');if(!v){o.innerHTML=card('Gợi ý','Chọn một câu ở trên hoặc gõ từ khóa. Muốn xem bài tập, gõ “bài 6.8”, “ví dụ 6”, “luyện tập 3”.');return}
+ var tk=v.split(' ').filter(function(x){return x.length>1||/\d/.test(x)}),res=[];
+ KB.forEach(function(e){var t=norm(e[0]+' '+e[1]),s=0;tk.forEach(function(x){if(t.indexOf(x)>=0)s++;if(norm(e[0]).indexOf(x)>=0)s+=1});if(s>0)res.push([s,card(e[0],e[2])])});
+ var ex=[];EX.forEach(function(e,i){var t=norm(e[0]),s=0;tk.forEach(function(x){if(t.indexOf(x)>=0)s++});if(s>=Math.min(2,tk.length)&&s>0)ex.push(i)});
+ res.sort(function(a,b){return b[0]-a[0]});var h=res.slice(0,3).map(function(r){return r[1]}).join('');
+ ex.slice(0,2).forEach(function(i){h+='<div class="card"><h3>'+EX[i][1]+'</h3><div>'+EX[i][2]+'</div><button class="btn g" style="margin-top:8px" data-ex="'+i+'">Xem gợi ý từng bước</button></div>'});
+ if(!h)h=card('Chưa có mục phù hợp','Câu hỏi này chưa có trong trang. Em thử gõ từ khóa ngắn hơn (ví dụ “căn bậc n”, “số mũ hữu tỉ”, “lãi kép”), hoặc chép câu hỏi để hỏi thầy/cô:<br><br><button class="btn g" id="cp">Sao chép câu hỏi</button>');
+ o.innerHTML=h;var cp=$('cp');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText($('q').value);cp.textContent='Đã sao chép'}catch(e){}}}
+$('q').addEventListener('input',search);
+$('chips').innerHTML=chipsQ.map(function(c){return '<button class="chip">'+c+'</button>'}).join('');
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){$('q').value=b.textContent;search()}});
+$('out').addEventListener('click',function(e){var i=e.target.getAttribute('data-ex');if(i!==null){show('e');$('sel').value=i;ex(+i)}});
+// gợi ý bài tập
+$('sel').innerHTML=EX.map(function(e,i){return '<option value="'+i+'">'+e[1]+'</option>'}).join('');
+var st={i:0,h:0};
+function ex(i){st={i:i,h:0};drawEx()}
+function drawEx(){var e=EX[st.i],h='<div class="card"><h3>'+e[1]+'</h3><div>'+e[2]+'</div></div>';
+ if(st.h==0)h+='<div class="card mut">Em hãy tự thử làm trước nhé. Khi bí, bấm “Gợi ý” để xem từng bước nhỏ.</div>';
+ for(var k=0;k<st.h;k++)h+='<div class="card"><b>Gợi ý '+(k+1)+'/'+e[3].length+':</b> '+e[3][k]+'</div>';
+ h+='<div class="chips">';if(st.h<e[3].length)h+='<button class="btn" id="hn">Gợi ý '+(st.h+1)+'</button>';
+ h+='<button class="btn g" id="sa">Xem đáp án</button></div><div id="ao"></div>';$('ex').innerHTML=h;
+ var b=$('hn');if(b)b.onclick=function(){st.h++;drawEx()};
+ $('sa').onclick=function(){$('ao').innerHTML='<div class="ans"><b>Đáp án:</b> '+e[4]+'<br><span class="mut">Em tự kiểm tra lại từng bước và đối chiếu bằng máy tính cầm tay.</span></div>'}}
+$('sel').onchange=function(){ex(+$('sel').value)};ex(0);
+// tabs
+function show(t){['s','e','c'].forEach(function(x){$(x).classList.toggle('hid',x!==t)});document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)})}
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+// máy tính
+function inp(id,l,v){return '<label class="mut">'+l+'<input id="'+id+'" value="'+v+'" inputmode="decimal"></label>'}
+function form(){var k=$('kind').value;$('f').innerHTML=k=='p'?inp('a','Cơ số a (a &gt; 0 nếu b không nguyên)','15')+inp('b','Số mũ b','3,2'):k=='r'?inp('a','Số a','320')+inp('n','Bậc n (nguyên dương)','5'):inp('P','Vốn P','120')+inp('r','Lãi suất năm r (%)','5')+inp('n','Số lần tính lãi/năm n','2')+inp('N','Số năm N','2');$('cr').innerHTML=''}
+$('kind').onchange=form;form();
+function num(id){return parseFloat(String($(id).value).replace(',','.'))}
+function K(s){return String(s).replace(',','.').split('').map(function(c){return '<span class="k">'+(c=='-'?'(−)':c)+'</span>'}).join('')}
+function B(t){return '<span class="k">'+t+'</span>'}
+function fmt(x){return Number(x.toPrecision(10)).toString().replace('.',',')}
+$('calc').onclick=function(){var k=$('kind').value,r,keys,txt;
+ try{if(k=='p'){var a=num('a'),b=num('b');if(isNaN(a)||isNaN(b))throw 'Em nhập đủ số nhé.';if(a<0&&!Number.isInteger(b))throw 'Cơ số âm và số mũ không nguyên: lũy thừa không xác định.';if(a==0&&b<=0)throw '0 mũ 0 hoặc mũ âm không có nghĩa.';r=Math.pow(a,b);txt=$('a').value+' mũ '+$('b').value;keys=K($('a').value)+B('x▫')+K($('b').value)+B('=')}
+ else if(k=='r'){var a=num('a'),n=num('n');if(isNaN(a)||isNaN(n)||n<1||!Number.isInteger(n))throw 'Bậc n phải là số nguyên dương.';if(a<0&&n%2==0)throw 'Số âm không có căn bậc chẵn.';r=a<0?-Math.pow(-a,1/n):Math.pow(a,1/n);txt='căn bậc '+n+' của '+$('a').value;keys=(n==2?B('√▫')+K($('a').value)+B('='):B('SHIFT')+B('x▫')+K(n)+B('▶')+K($('a').value)+B('='))}
+ else{var P=num('P'),rr=num('r')/100,n=num('n'),N=num('N');if([P,rr,n,N].some(isNaN))throw 'Em nhập đủ số nhé.';r=P*Math.pow(1+rr/n,n*N);txt='lãi kép';keys=K(P)+B('×')+B('(')+K(1)+B('+')+K(rr)+B('÷')+K(n)+B(')')+B('x▫')+B('(')+K(n)+B('×')+K(N)+B(')')+B('=')}
+ if(!isFinite(r))throw 'Kết quả quá lớn hoặc không xác định.';
+ $('cr').innerHTML='<div class="res"><b>Màn hình máy:</b> '+fmt(r)+'<br><b>Làm tròn đến chữ số thập phân thứ tư:</b> '+r.toFixed(4).replace('.',',')+'<br><b>Dãy phím (Casio fx-580VN X):</b><br>'+keys+'</div>'}
+ catch(e){$('cr').innerHTML='<div class="res">'+(typeof e=='string'?e:'Có lỗi, em kiểm tra lại số nhập.')+'</div>'}};
+search();
+</script></body></html>
